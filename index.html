@@ -553,6 +553,80 @@
         .wrap { max-width: 640px; }
       }
     </style>
+    <style>
+      /* ---------- v2: produk ringkas (tanpa pricelist, tanpa sumber) ---------- */
+      section.produk { margin-top: 44px; }
+      .pbox-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .pbox {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 12px;
+        min-height: 132px;
+        padding: 20px 12px 18px;
+        text-align: center;
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, .9);
+        border-radius: 22px;
+        box-shadow: var(--shadow-card);
+        transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+      }
+      .pbox:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+      .pbox .pic { width: 54px; height: 54px; border-radius: 17px; }
+      .pbox .pic svg { width: 28px; height: 28px; }
+      .pbox-name {
+        margin: 0;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800; font-size: 1.08rem; line-height: 1.2;
+        color: var(--navy);
+        overflow-wrap: anywhere;
+      }
+
+      .discord-only {
+        margin-top: 14px;
+        padding: 18px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #6a75f7 0%, #5865f2 45%, #4752d6 100%);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, .22);
+        box-shadow: 0 14px 30px -12px rgba(71, 82, 214, .6), inset 0 1px 0 rgba(255, 255, 255, .25);
+      }
+      .discord-only-head { display: flex; align-items: center; gap: 14px; text-align: left; }
+      .discord-only-head > svg {
+        width: 46px; height: 46px; padding: 10px; flex: 0 0 auto;
+        border-radius: 14px; background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+      }
+      .discord-only-head strong { display: block; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.2; }
+      .discord-only-head span { display: block; margin-top: 3px; font-size: .88rem; font-weight: 600; line-height: 1.4; opacity: .95; }
+      .discord-only-btn {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        margin-top: 14px; min-height: 48px; padding: 10px 20px;
+        border-radius: 14px; text-decoration: none;
+        background: #fff; color: #3f49c8;
+        font-weight: 800; font-size: .98rem;
+        box-shadow: 0 8px 18px -8px rgba(20, 24, 90, .5);
+        transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .discord-only-btn svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+      .discord-only-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(20, 24, 90, .55); }
+      .discord-only-btn:hover svg { transform: translateX(3px); }
+      .discord-only-btn:active { transform: translateY(0) scale(.99); }
+      .discord-only-btn:focus-visible { outline: 3px solid #ffd34d; outline-offset: 3px; }
+
+      @media (min-width: 560px) {
+        .pbox-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      }
+      @media (max-width: 380px) {
+        .pbox { min-height: 120px; padding: 16px 8px 14px; }
+        .pbox-name { font-size: 1rem; }
+        .discord-only { padding: 16px 14px; }
+      }
+    </style>
   </head>
   <body>
     <div class="sky" aria-hidden="true">
@@ -641,131 +715,34 @@
       </nav>
 
       <section class="produk" aria-labelledby="judul-produk">
-        <h2 id="judul-produk">Yang Dijual &amp; Daftar Harga</h2>
-        <p class="lead">Harga resmi toko — semua order dilayani di Discord. Pilih produknya, cek harganya di bawah, lalu buka tiket order di server Discord.</p>
-        <p class="sumber">Sumber: Buku Harga SKYMARKET11 dari Alpha (Lead), terkonfirmasi owner — 8 Desember 2026</p>
-        <div class="prod-list">
-
-          <article class="prod">
-            <div class="prod-head">
-              <span class="pic p-robux" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 12 12 22 2 12Zm0 5.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Z"/></svg>
-              </span>
-              <h3>Robux</h3>
+        <h2 id="judul-produk">Yang Dijual</h2>
+        <div class="pbox-grid">
+          <div class="pbox">
+            <span class="pic p-robux" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 12 12 22 2 12Zm0 5.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Z"/></svg></span>
+            <p class="pbox-name">Robux</p>
+          </div>
+          <div class="pbox">
+            <span class="pic p-gag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c-4 0-7-2.6-7-6.4 0-1.5.5-3 1.4-4.2C5.2 10 5 8.4 5.6 6.9c.7-1.6 2.3-2.6 4-2.5.3-1.3 1.2-2.3 2.4-2.7 1.6-.5 3.3.2 4.2 1.6 1.7.2 3.1 1.4 3.6 3 .4 1.3.2 2.7-.5 3.8.8 1.1 1.2 2.4 1.2 3.7C19.5 19 16.3 22 12 22Z" opacity=".95"/><path d="M12 8v6M9.5 11.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <p class="pbox-name">Token GAG &amp; Pet GAG</p>
+          </div>
+          <div class="pbox">
+            <span class="pic p-rf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 17.5a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg></span>
+            <p class="pbox-name">Kode RedFinger</p>
+          </div>
+          <div class="pbox">
+            <span class="pic p-jasa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.4-.9.8-1.4 1.6-1.4 2.6H9c0-1-.5-1.8-1.4-2.6C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7ZM9 19h6v1.2a2 2 0 0 1-2 1.8h-2a2 2 0 0 1-2-1.8V19Z"/></svg></span>
+            <p class="pbox-name">Jasa Joki &amp; Midman</p>
+          </div>
+        </div>
+        <div class="discord-only">
+          <div class="discord-only-head">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4a13 13 0 0 1 1.9 1c-.8-.4-1.7-.6-2.6-.7l-.5-.9a15.7 15.7 0 0 0-2.4 0l-.5.9c-.9.1-1.8.4-2.6.7.6-.4 1.2-.7 1.9-1L9.4 4a16 16 0 0 0-4 1.3A16.6 16.6 0 0 0 2.2 18a16 16 0 0 0 4.9 2.5l.8-1.3c-.6-.2-1.1-.5-1.6-.8l.4-.3c1.6.8 3.4 1.2 5.3 1.2s3.7-.4 5.3-1.2l.4.3c-.5.3-1 .6-1.6.8l.8 1.3a16 16 0 0 0 4.9-2.5 16.5 16.5 0 0 0-3.2-12.7ZM8.7 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"/></svg>
+            <div>
+              <strong>Order hanya melalui Discord</strong>
+              <span>Gabung server, buka tiket order, dan admin akan melayani di sana.</span>
             </div>
-            <p class="desc">Tiga cara beli: Via Username, Via Gift In Game, dan paket Via Login.</p>
-
-            <div class="harga-group">
-              <p class="harga-title">Via Username</p>
-              <ul class="harga-list">
-                <li><span class="item">Dasar<small>Minimal 10 Robux</small></span><span class="nilai">Rp150 / Robux</span></li>
-                <li><span class="item">Bulk ≥ 1.000 Robux</span><span class="nilai gold">Rp145 / Robux</span></li>
-                <li><span class="item">Bulk ≥ 3.000 Robux</span><span class="nilai gold">Rp140 / Robux</span></li>
-              </ul>
-            </div>
-
-            <div class="harga-group">
-              <p class="harga-title">Via Gift In Game</p>
-              <ul class="harga-list">
-                <li><span class="item">Per 1.000 Robux</span><span class="nilai">Rp90.000</span></li>
-              </ul>
-            </div>
-
-            <div class="harga-group">
-              <p class="harga-title">Via Login — Paket</p>
-              <ul class="harga-list">
-                <li><span class="item">2.000 Robux</span><span class="nilai">Rp320.000</span></li>
-                <li><span class="item">4.000 Robux</span><span class="nilai">Rp630.000</span></li>
-                <li><span class="item">5.000 Robux</span><span class="nilai">Rp790.000</span></li>
-                <li><span class="item">6.000 Robux</span><span class="nilai">Rp950.000</span></li>
-                <li><span class="item">7.000 Robux</span><span class="nilai">Rp1.100.000</span></li>
-                <li><span class="item">8.000 Robux</span><span class="nilai">Rp1.250.000</span></li>
-                <li><span class="item">9.000 Robux</span><span class="nilai">Rp1.410.000</span></li>
-                <li><span class="item">10.000 Robux</span><span class="nilai">Rp1.560.000</span></li>
-              </ul>
-            </div>
-            <a class="prod-cta discord" href="https://discord.gg/DetwB3sqyb" target="_blank" rel="noopener">Order Robux di Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          </article>
-
-          <article class="prod">
-            <div class="prod-head">
-              <span class="pic p-gag" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c-4 0-7-2.6-7-6.4 0-1.5.5-3 1.4-4.2C5.2 10 5 8.4 5.6 6.9c.7-1.6 2.3-2.6 4-2.5.3-1.3 1.2-2.3 2.4-2.7 1.6-.5 3.3.2 4.2 1.6 1.7.2 3.1 1.4 3.6 3 .4 1.3.2 2.7-.5 3.8.8 1.1 1.2 2.4 1.2 3.7C19.5 19 16.3 22 12 22Z" opacity=".95"/><path d="M12 8v6M9.5 11.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Token GAG &amp; Pet GAG</h3>
-            </div>
-            <p class="desc">Token Grow a Garden — dari satuan kecil sampai paket bulk buat stok.</p>
-            <div class="harga-group">
-              <p class="harga-title">Token GAG</p>
-              <ul class="harga-list">
-                <li><span class="item">Dasar<small>Minimal 100 token</small></span><span class="nilai">Rp2.200 / 100</span></li>
-                <li><span class="item">Bulk ≥ 5.000 token</span><span class="nilai gold">Rp21.500 / 1.000</span></li>
-                <li><span class="item">Bulk ≥ 10.000 token</span><span class="nilai gold">Rp21.000 / 1.000</span></li>
-              </ul>
-            </div>
-            <p class="catatan">Pet GAG belum ada tarif tetap — harganya mengikuti pricelist &amp; pasaran, dikonfirmasi Admin di tiket Discord.</p>
-            <a class="prod-cta discord" href="https://discord.gg/DetwB3sqyb" target="_blank" rel="noopener">Order Token GAG di Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          </article>
-
-          <article class="prod">
-            <div class="prod-head">
-              <span class="pic p-rf" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 17.5a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg>
-              </span>
-              <h3>Kode RedFinger</h3>
-            </div>
-            <p class="desc">Kode RF VIP, KVIP, SVIP &amp; XVIP — pilihan durasi 7 dan 30 hari.</p>
-            <div class="harga-group">
-              <ul class="harga-list">
-                <li><span class="item">VIP — 7 hari</span><span class="nilai">Rp20.000</span></li>
-                <li><span class="item">VIP — 30 hari</span><span class="nilai">Rp58.000</span></li>
-                <li><span class="item">KVIP — 7 hari</span><span class="nilai">Rp33.500</span></li>
-                <li><span class="item">KVIP — 30 hari</span><span class="nilai">Rp98.000</span></li>
-                <li><span class="item">SVIP — 7 hari</span><span class="nilai">Rp45.000</span></li>
-                <li><span class="item">SVIP — 30 hari</span><span class="nilai">Rp130.000</span></li>
-                <li><span class="item">XVIP — 7 hari</span><span class="nilai">Rp105.000</span></li>
-                <li><span class="item">XVIP — 30 hari</span><span class="nilai">—</span></li>
-              </ul>
-            </div>
-            <a class="prod-cta discord" href="https://discord.gg/DetwB3sqyb" target="_blank" rel="noopener">Order Kode RF di Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          </article>
-
-          <article class="prod">
-            <div class="prod-head">
-              <span class="pic p-jasa" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.4-.9.8-1.4 1.6-1.4 2.6H9c0-1-.5-1.8-1.4-2.6C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7ZM9 19h6v1.2a2 2 0 0 1-2 1.8h-2a2 2 0 0 1-2-1.8V19Z"/></svg>
-              </span>
-              <h3>Jasa Joki &amp; Midman</h3>
-            </div>
-            <p class="desc">Bayar pakai Rupiah <strong>atau</strong> Token GAG (pilih salah satu) — kurs setara Rp20 / token.</p>
-
-            <div class="harga-group">
-              <p class="harga-title">Joki</p>
-              <ul class="harga-list">
-                <li><span class="item">Joki Parent<small>Per klaim</small></span><span class="nilai">Rp2.000 / 100 Token</span></li>
-                <li><span class="item">Joki KG — Base 1 → 6</span><span class="nilai">Rp3.000 / 150 Token</span></li>
-                <li><span class="item">Joki KG — Base 3.5+ → 6</span><span class="nilai">Rp2.000 / 100 Token</span></li>
-                <li><span class="item">Joki Mutasi — Tiny / Mega / Rainbow</span><span class="nilai">Rp2.000 / 100 Token</span></li>
-                <li><span class="item">Joki Mutasi — Gigantic</span><span class="nilai">Rp4.000 / 200 Token</span></li>
-                <li><span class="item">Joki Mutasi — Transcendent</span><span class="nilai">Rp8.000 / 400 Token</span></li>
-                <li><span class="item">Transfer Mutasi<small>Per transfer</small></span><span class="nilai">Rp2.000 / 100 Token</span></li>
-                <li><span class="item">Joki Level</span><span class="nilai">Belum ditetapkan</span></li>
-              </ul>
-            </div>
-
-            <div class="harga-group">
-              <p class="harga-title">Fee Midman — Sesuai Nilai Transaksi</p>
-              <ul class="harga-list">
-                <li><span class="item">Rp1.000 – Rp50.000</span><span class="nilai">Rp2.000</span></li>
-                <li><span class="item">Rp51.000 – Rp150.000</span><span class="nilai">Rp3.000</span></li>
-                <li><span class="item">Rp151.000 – Rp500.000</span><span class="nilai">Rp4.000</span></li>
-                <li><span class="item">Rp501.000 – Rp700.000</span><span class="nilai">Rp5.000</span></li>
-                <li><span class="item">Di atas Rp700.000</span><span class="nilai">Rp6.000</span></li>
-              </ul>
-            </div>
-            <a class="prod-cta discord" href="https://discord.gg/DetwB3sqyb" target="_blank" rel="noopener">Order Jasa di Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          </article>
-
+          </div>
+          <a class="discord-only-btn" href="https://discord.gg/DetwB3sqyb" target="_blank" rel="noopener">Order di Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
       </section>
 
